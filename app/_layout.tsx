@@ -1,24 +1,49 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { ThemeProvider, useTheme } from '@/context/themeContext';
+import { useFonts } from 'expo-font';
+import { Stack } from "expo-router";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+function RootLayoutNav() {
+  const { colors } = useTheme();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: colors.principalBackground },
+        headerTintColor: colors.principalText,
+      }}
+    >
+      {/* Los tabs */}
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+
+      {/* Pantallas sin tabs */}
+      <Stack.Screen
+        name="DarkLightSwitch"
+        options={{
+          title: 'Switch'
+        }}
+      />
+
+      <Stack.Screen
+        name="TaskOpen"
+        options={{
+          title: 'Task'
+        }}
+      />
+    </Stack>
+  );
+}
+
+export default function RootLayout() {
+
+  const [loaded] = useFonts({
+    PaytoneOne: require('../assets/fonts/PaytoneOne-Regular.ttf'),
+    Inter: require('../assets/fonts/Inter-VariableFont_opsz,wght.ttf'),
+    Roboto: require('../assets/fonts/Roboto-VariableFont_wdth,wght.ttf'),
+  });
+
+  return (
+    <ThemeProvider>
+      <RootLayoutNav />
     </ThemeProvider>
   );
 }
