@@ -9,8 +9,9 @@ export default function TaskOpen() {
   const { colors } = useTheme();
   const cardStyless = cardStyles(colors);
   const globlalStyless = globalStyles(colors);
-  const { index } = useLocalSearchParams();
-  const item = ITEMS[Number(index)];
+
+  const { id } = useLocalSearchParams(); //Recibimos el parametro index
+  const item = ITEMS[Number(id)];
 
   return (
     <View style={[cardStyless.taskOpenContainer, { backgroundColor: colors.principalBackground }]}>

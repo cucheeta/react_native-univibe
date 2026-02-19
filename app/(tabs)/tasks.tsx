@@ -5,13 +5,20 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, TextInput, View } from 'react-native';
 import Card from "../../components/Card";
-import { ITEMS } from '../../constants/ItemData';
+import { ITEMS, ItemData } from '../../constants/ItemData500';
+
+// Función de filtrado exportada para poder testearla
+export function filterItems(searchText: string, items: ItemData[]): ItemData[] {
+  return items.filter(item =>
+    item.title.toLowerCase().includes(searchText.toLowerCase())
+  );
+}
 
 export default function Tab() {
 
   const [search, setSearch] = useState(ITEMS);
 
-  const { colors } = useTheme(); 
+  const { colors } = useTheme();
   const globalStyless = globalStyles(colors);
   const cardStyless = cardStyles(colors);
 
@@ -21,18 +28,15 @@ export default function Tab() {
         placeholder="Buscar por título..."
         placeholderTextColor={colors.secondaryText}
         onChangeText={(searchText = '') => {
-          const filteredItems = ITEMS.filter(item =>
-            item.title.toLowerCase().includes(searchText.toLowerCase())
-          );
-          setSearch(filteredItems);
+          setSearch(filterItems(searchText, ITEMS));
         }}
         style={globalStyless.inputs}
       />
       <ScrollView>
         <View style={cardStyless.cardList}>
-          {search.map((item, index) => (
+          {search.map((item, id) => (
             <Card
-              key={index}
+              key={id}
               title={item.title}
               subtitle={item.subtitle}
               description={item.description}
@@ -40,7 +44,7 @@ export default function Tab() {
               colorImage={item.colorImage}
               onPress={() => router.push({
                 pathname: '/TaskOpen',
-                params: { index: index }  // Le pasamos el indice como parametro a TaskOpen
+                params: { id : id }  // Le pasamos el indice como parametro a TaskOpen
               })}
             />
           ))}

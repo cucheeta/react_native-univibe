@@ -22,7 +22,7 @@ export const ITEMS: ItemData[] = [
     colorImage: require("../assets/images/yellowImg.png")
   },
   {
-    title: "Entornos Desarrollo",
+    title: "EntornosDesarrollo",
     subtitle: "Uso de IDEs",
     description: "Aprendizaje del uso de IntelliJ y Visual Studio Code.",
     date: "25-09-2024",

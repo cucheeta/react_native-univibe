@@ -8,10 +8,10 @@ interface CardProps {
   description: string;
   date: string;
   colorImage: any;
-  onPress?: () => void; 
+  onPress: () => void; 
 }
 
-export default function Card({ title, subtitle, description, date, colorImage, onPress }: CardProps) {  // ← AÑADE onPress AQUÍ
+export default function Card({ title, subtitle, description, date, colorImage, onPress }: CardProps) {  
   const { colors } = useTheme();
   const cardStyless = cardStyles(colors);
 
