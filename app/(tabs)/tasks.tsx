@@ -2,10 +2,11 @@ import { useTheme } from '@/context/themeContext';
 import { cardStyles } from '@/styles/card-styles';
 import { globalStyles } from '@/styles/global-styles';
 import { router } from 'expo-router';
+import Head from 'expo-router/head';
 import { useState } from 'react';
 import { ScrollView, TextInput, View } from 'react-native';
 import Card from "../../components/Card";
-import { ITEMS, ItemData } from '../../constants/ItemData500';
+import { ITEMS, ItemData } from '../../constants/ItemData';
 
 // Función de filtrado exportada para poder testearla
 export function filterItems(searchText: string, items: ItemData[]): ItemData[] {
@@ -24,6 +25,9 @@ export default function Tab() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.principalBackground }}>
+      <Head>
+        <title>UniVibe</title>
+      </Head>
       <TextInput
         placeholder="Buscar por título..."
         placeholderTextColor={colors.secondaryText}

@@ -3,6 +3,7 @@ import { useTheme } from '@/context/themeContext';
 import { globalStyles } from '@/styles/global-styles';
 import { optionStyles } from '@/styles/option-style';
 import { router } from 'expo-router';
+import Head from 'expo-router/head';
 import { Pressable, Text, View } from 'react-native';
 import packageV from '../../package.json';
 
@@ -14,6 +15,9 @@ export default function Tab() {
   
   return (
     <View style={optionStyless.tarjetText}>
+      <Head>
+        <title>UniVibe</title>
+      </Head>
       <Option text='Profile and Privacity'/>
 
       <Pressable onPress={() => router.push('/DarkLightSwitch')}>

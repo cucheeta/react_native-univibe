@@ -1,6 +1,7 @@
 import { useTheme } from '@/context/themeContext';
 import { globalStyles } from '@/styles/global-styles';
 import { optionStyles } from '@/styles/option-style';
+import Head from 'expo-router/head';
 import { Switch, Text, View } from 'react-native';
 
 export default function DarkLightSwitch() {
@@ -10,6 +11,9 @@ export default function DarkLightSwitch() {
 
   return (
     <View style={{flex: 1, backgroundColor: colors.principalBackground }}>
+      <Head>
+        <title>UniVibe</title>
+      </Head>
       <View style={[optionStyless.tarjet]}>
         <View style={optionStyless.OptionWithmultipleComponents}>
         

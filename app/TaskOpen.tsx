@@ -3,6 +3,7 @@ import { useTheme } from '@/context/themeContext';
 import { cardStyles } from '@/styles/card-styles';
 import { globalStyles } from '@/styles/global-styles';
 import { useLocalSearchParams } from 'expo-router';
+import Head from 'expo-router/head';
 import { Image, Text, View } from 'react-native';
 
 export default function TaskOpen() {
@@ -15,7 +16,10 @@ export default function TaskOpen() {
 
   return (
     <View style={[cardStyless.taskOpenContainer, { backgroundColor: colors.principalBackground }]}>
-      
+      <Head>
+        <title>UniVibe</title>
+      </Head>
+
       <Text style={[globlalStyless.principalText, cardStyless.title]}>{item.title}</Text>
 
       <View style={cardStyless.imageContainer}>
